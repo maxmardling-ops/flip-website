@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/Max/Downloads/index_2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$FLIP — The Upside Down Coin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./$FLIP — The Upside Down Coin_files/css2" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#ffd600;
+  --green:#00e676;
+  --red:#ff3b3b;
+  --bg:#080808;
+  --card:#0f0f0f;
+  --card2:#141414;
+  --border:#1c1c1c;
+  --text:#e8e8e8;
+  --muted:#555;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Mono',monospace;
+  overflow-x:hidden;
+}
+
+/* ── STARS ── */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d) ease-in-out infinite var(--dl)}
+@keyframes twinkle{0%,100%{opacity:.05}50%{opacity:.7}}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;
+  height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:3px;
+  color:var(--gold);
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;
+}
+.logo-au{display:inline-block;transform:rotate(180deg);font-size:20px;line-height:1}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{
+  color:var(--muted);font-size:11px;letter-spacing:2px;
+  text-decoration:none;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  background:var(--gold);color:#000;
+  font-family:'DM Mono',monospace;font-size:11px;font-weight:500;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:9px 20px;border-radius:6px;
+  text-decoration:none;transition:transform .15s,box-shadow .15s;
+  white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px #ffd60033}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  min-height:90vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 32px 60px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #ffd60033;
+  background:#ffd60009;
+  color:var(--gold);
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  padding:6px 16px;border-radius:100px;margin-bottom:32px;
+}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:p 1.2s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(64px,11vw,130px);
+  line-height:.88;letter-spacing:-1px;
+  margin-bottom:24px;
+}
+.hero-h1 em{
+  font-style:normal;
+  display:inline-block;transform:rotate(180deg);
+  color:var(--green);
+}
+.hero-h1 .gold{color:var(--gold)}
+
+.hero-sub{
+  font-size:13px;color:#777;
+  max-width:400px;line-height:1.8;
+  margin:0 auto 48px;
+}
+
+.ticker-strip{
+  display:inline-flex;align-items:center;gap:0;
+  border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;margin-bottom:48px;
+}
+.tick{
+  padding:14px 24px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:4px;
+  min-width:120px;
+}
+.tick:last-child{border-right:none}
+.tick-lbl{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.tick-val{font-size:16px;font-weight:500}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.gold-t{color:var(--gold)}
+
+.hero-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.btn-primary{
+  background:var(--gold);color:#000;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;
+  padding:14px 36px;border-radius:8px;text-decoration:none;
+  transition:transform .15s,box-shadow .15s;display:inline-block;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 32px #ffd60044}
+.btn-ghost{
+  border:1px solid var(--border);color:var(--muted);
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  padding:14px 28px;border-radius:8px;text-decoration:none;
+  transition:border-color .2s,color .2s;
+}
+.btn-ghost:hover{border-color:#555;color:var(--text)}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:14px 0;overflow:hidden;margin-bottom:80px;
+  background:var(--card);
+}
+.marquee-track{
+  display:flex;gap:0;width:max-content;
+  animation:marquee 28s linear infinite;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;
+  padding:0 32px;color:var(--muted);white-space:nowrap;
+  border-right:1px solid var(--border);
+}
+.marquee-item.hi{color:var(--gold)}
+.marquee-item.up{color:var(--green)}
+
+/* ── SECTION SHELL ── */
+section{position:relative;z-index:1;padding:0 40px 100px;max-width:960px;margin:0 auto}
+.section-tag{font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.section-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);letter-spacing:1px;margin-bottom:8px}
+.section-sub{font-size:12px;color:#666;line-height:1.8;max-width:440px;margin-bottom:48px}
+
+/* ── CHART ── */
+.chart-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+}
+.chart-head{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.chart-price-big{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1px;color:var(--green)}
+.chart-pill{
+  font-size:11px;padding:5px 12px;border-radius:5px;
+  background:#00e67614;border:1px solid #00e67630;color:var(--green);
+}
+.chart-body{padding:24px;transform:scaleY(-1)}
+.chart-foot{
+  padding:10px 24px 16px;font-size:9px;color:#333;
+  letter-spacing:2px;text-transform:uppercase;text-align:center;
+}
+
+/* ── WHY CARDS ── */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.why-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:28px 24px;
+  transition:border-color .2s,transform .2s;
+}
+.why-card:hover{border-color:#ffd60033;transform:translateY(-4px)}
+.why-icon{font-size:40px;margin-bottom:16px;display:block;transform:rotate(180deg)}
+.why-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:var(--gold);margin-bottom:8px}
+.why-body{font-size:11px;color:#555;line-height:1.8}
+
+/* ── TOKENOMICS ── */
+.tok-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.tok-grid{grid-template-columns:1fr}}
+.tok-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:24px;
+}
+.tok-label{font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.tok-val{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:1px;color:var(--text)}
+.tok-sub{font-size:10px;color:#444;margin-top:4px}
+.bar-wrap{margin-top:32px}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bar-lbl{font-size:10px;color:var(--muted);width:130px;flex-shrink:0}
+.bar-track{flex:1;height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.bar-pct{font-size:10px;color:var(--text);width:36px;text-align:right}
+
+/* ── ROADMAP ── */
+.road-list{display:flex;flex-direction:column;gap:0}
+.road-item{
+  display:flex;gap:0;
+  border-left:1px solid var(--border);
+  padding-left:32px;padding-bottom:40px;
+  position:relative;
+}
+.road-item:last-child{border-left:1px solid transparent;padding-bottom:0}
+.road-dot{
+  position:absolute;left:-7px;top:4px;
+  width:13px;height:13px;border-radius:50%;
+  border:2px solid var(--border);background:var(--bg);
+  transition:border-color .3s;
+}
+.road-item.done .road-dot{background:var(--green);border-color:var(--green)}
+.road-item.active .road-dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px #ffd60066}
+.road-phase{font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.road-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;margin-bottom:10px}
+.road-items{list-style:none;display:flex;flex-direction:column;gap:4px}
+.road-items li{font-size:11px;color:#555;padding-left:14px;position:relative}
+.road-items li::before{content:'—';position:absolute;left:0;color:#333}
+.road-items li.done-item{color:#888}
+.road-items li.done-item::before{content:'✓';color:var(--green)}
+
+/* ── CONTRACT ── */
+.ca-box{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin-bottom:20px;
+}
+.ca-label{font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase}
+.ca-addr{font-size:11px;color:#888;font-style:italic}
+.ca-copy{
+  background:var(--card2);border:1px solid var(--border);
+  color:var(--muted);font-family:'DM Mono',monospace;font-size:10px;
+  padding:6px 14px;border-radius:5px;cursor:pointer;
+  transition:color .2s,border-color .2s;white-space:nowrap;
+}
+.ca-copy:hover{color:var(--text);border-color:#555}
+
+/* ── BUY ── */
+.buy-center{text-align:center;max-width:480px;margin:0 auto}
+.degen-warning{
+  font-size:9px;color:#333;letter-spacing:1px;line-height:1.8;
+  margin-top:24px;padding:16px;border:1px solid #1a1a1a;border-radius:8px;
+}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:32px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--gold)}
+.foot-links{display:flex;gap:24px}
+.foot-links a{font-size:10px;color:#333;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--muted)}
+.foot-disc{font-size:9px;color:#2a2a2a;letter-spacing:1px;width:100%}
+</style>
+</head>
+<body>
+
+<div id="stars"><div class="star" style="width: 0.832575px; height: 0.832575px; left: 26.5508%; top: 46.3169%; --d: 5.1958446303038555s; --dl: 3.5843921870143696s; opacity: 0.103244;"></div><div class="star" style="width: 1.78384px; height: 1.78384px; left: 70.2964%; top: 60.033%; --d: 4.152363945548704s; --dl: 2.475377958606315s; opacity: 0.00363361;"></div><div class="star" style="width: 1.99144px; height: 1.99144px; left: 73.7363%; top: 7.95266%; --d: 5.210659464644993s; --dl: 3.8132683711771893s; opacity: 0.225829;"></div><div class="star" style="width: 1.2253px; height: 1.2253px; left: 54.4189%; top: 74.7602%; --d: 4.133044761386047s; --dl: 2.148799009281944s; opacity: 0.2102;"></div><div class="star" style="width: 2.38731px; height: 2.38731px; left: 70.9421%; top: 65.278%; --d: 4.46596348295595s; --dl: 0.28026998172444184s; opacity: 0.251802;"></div><div class="star" style="width: 1.0781px; height: 1.0781px; left: 45.4594%; top: 92.5711%; --d: 3.8077253272977605s; --dl: 2.637344854245838s; opacity: 0.262586;"></div><div class="star" style="width: 1.99703px; height: 1.99703px; left: 81.2681%; top: 82.5718%; --d: 2.752527944990829s; --dl: 0.801302850500516s; opacity: 0.11311;"></div><div class="star" style="width: 2.19381px; height: 2.19381px; left: 88.5372%; top: 67.6377%; --d: 6.879767853775163s; --dl: 3.542278002922016s; opacity: 0.158714;"></div><div class="star" style="width: 2.24769px; height: 2.24769px; left: 36.771%; top: 65.7176%; --d: 2.170422945824134s; --dl: 2.5337961945090397s; opacity: 0.286988;"></div><div class="star" style="width: 1.21047px; height: 1.21047px; left: 5.66612%; top: 95.3229%; --d: 3.738050925709948s; --dl: 1.8295751509858516s; opacity: 0.179231;"></div><div class="star" style="width: 1.8639px; height: 1.8639px; left: 66.8284%; top: 3.29189%; --d: 6.958280100150673s; --dl: 3.0838404059908022s; opacity: 0.24075;"></div><div class="star" style="width: 1.01091px; height: 1.01091px; left: 39.8819%; top: 12.4984%; --d: 2.8775708381225438s; --dl: 3.075123205545736s; opacity: 0.204996;"></div><div class="star" style="width: 0.840469px; height: 0.840469px; left: 44.3259%; top: 60.373%; --d: 3.2741024609669087s; --dl: 2.019561363311132s; opacity: 0.277215;"></div><div class="star" style="width: 2.3355px; height: 2.3355px; left: 62.3831%; top: 67.8386%; --d: 3.286588414152962s; --dl: 2.2044763474184523s; opacity: 0.00637103;"></div><div class="star" style="width: 1.25339px; height: 1.25339px; left: 9.9445%; top: 35.9437%; --d: 6.937126184498443s; --dl: 1.4040256682196657s; opacity: 0.103844;"></div><div class="star" style="width: 0.922841px; height: 0.922841px; left: 47.4905%; top: 78.1053%; --d: 3.2165259940775677s; --dl: 3.65070322121674s; opacity: 0.234842;"></div><div class="star" style="width: 0.851813px; height: 0.851813px; left: 42.2246%; top: 21.5583%; --d: 4.874048221731096s; --dl: 1.0635819288263697s; opacity: 0.103933;"></div><div class="star" style="width: 1.79424px; height: 1.79424px; left: 63.5545%; top: 35.4019%; --d: 2.9612700190591s; --dl: 3.9983661588244086s; opacity: 0.20521;"></div><div class="star" style="width: 2.04654px; height: 2.04654px; left: 40.5701%; top: 55.4853%; --d: 4.341385228098703s; --dl: 0.1363309973131832s; opacity: 0.00572974;"></div><div class="star" style="width: 1.7728px; height: 1.7728px; left: 47.2654%; top: 25.8816%; --d: 6.3893729721686805s; --dl: 3.497423293280084s; opacity: 0.224236;"></div><div class="star" style="width: 2.06882px; height: 2.06882px; left: 29.1377%; top: 57.1139%; --d: 6.178428457099591s; --dl: 2.412295500208279s; opacity: 0.292116;"></div><div class="star" style="width: 1.39086px; height: 1.39086px; left: 38.5528%; top: 18.8352%; --d: 4.825838629168893s; --dl: 3.4672973222260306s; opacity: 0.262153;"></div><div class="star" style="width: 1.2206px; height: 1.2206px; left: 52.3415%; top: 5.11779%; --d: 4.190775287024117s; --dl: 1.0920110294659984s; opacity: 0.260086;"></div><div class="star" style="width: 0.656878px; height: 0.656878px; left: 52.8502%; top: 79.4266%; --d: 4.554392967722253s; --dl: 0.6499903535777105s; opacity: 0.17331;"></div><div class="star" style="width: 1.48919px; height: 1.48919px; left: 35.7453%; top: 66.249%; --d: 5.049202147016786s; --dl: 0.4231171900556534s; opacity: 0.362323;"></div><div class="star" style="width: 1.15462px; height: 1.15462px; left: 48.3799%; top: 61.1257%; --d: 5.035677960544938s; --dl: 3.039986259574727s; opacity: 0.142957;"></div><div class="star" style="width: 1.21753px; height: 1.21753px; left: 84.526%; top: 42.2414%; --d: 2.946548216075078s; --dl: 3.0512394886199843s; opacity: 0.271469;"></div><div class="star" style="width: 0.810626px; height: 0.810626px; left: 50.0892%; top: 66.0568%; --d: 6.08000150692742s; --dl: 0.9739219704196027s; opacity: 0.351025;"></div><div class="star" style="width: 1.06957px; height: 1.06957px; left: 47.5901%; top: 11.6059%; --d: 3.443967609950489s; --dl: 2.064652308683443s; opacity: 0.0616248;"></div><div class="star" style="width: 1.92967px; height: 1.92967px; left: 31.0714%; top: 21.6438%; --d: 2.440213867866369s; --dl: 2.3971065165781016s; opacity: 0.252129;"></div><div class="star" style="width: 2.00204px; height: 2.00204px; left: 69.6641%; top: 39.9461%; --d: 3.56415141269503s; --dl: 3.867009138062742s; opacity: 0.210175;"></div><div class="star" style="width: 0.959088px; height: 0.959088px; left: 57.9734%; top: 80.9028%; --d: 3.0045153117683996s; --dl: 1.0873492336727666s; opacity: 0.390152;"></div><div class="star" style="width: 1.93891px; height: 1.93891px; left: 70.0061%; top: 80.6162%; --d: 4.418248426648296s; --dl: 1.6420966472384118s; opacity: 0.355063;"></div><div class="star" style="width: 0.799787px; height: 0.799787px; left: 41.4472%; top: 58.1653%; --d: 3.0139781018187395s; --dl: 1.170480541693259s; opacity: 0.0128083;"></div><div class="star" style="width: 1.80277px; height: 1.80277px; left: 91.5153%; top: 98.8217%; --d: 2.189191678045523s; --dl: 2.238129380090265s; opacity: 0.138839;"></div><div class="star" style="width: 1.4731px; height: 1.4731px; left: 56.7248%; top: 59.8827%; --d: 3.403477342700274s; --dl: 3.2069746899640093s; opacity: 0.383225;"></div><div class="star" style="width: 1.67047px; height: 1.67047px; left: 17.5263%; top: 23.1789%; --d: 2.457596725224216s; --dl: 0.15344956002859167s; opacity: 0.216219;"></div><div class="star" style="width: 2.07143px; height: 2.07143px; left: 6.91153%; top: 3.97655%; --d: 6.8406147948989835s; --dl: 1.4018338400558306s; opacity: 0.0253418;"></div><div class="star" style="width: 0.710494px; height: 0.710494px; left: 47.7945%; top: 30.0872%; --d: 2.545449393704013s; --dl: 0.10124717759335367s; opacity: 0.257443;"></div><div class="star" style="width: 1.31664px; height: 1.31664px; left: 15.6381%; top: 81.4479%; --d: 2.353823505162171s; --dl: 0.19231209677468986s; opacity: 0.34964;"></div><div class="star" style="width: 1.23682px; height: 1.23682px; left: 23.4809%; top: 60.9964%; --d: 6.381252825622854s; --dl: 3.6863191588711532s; opacity: 0.355966;"></div><div class="star" style="width: 1.89894px; height: 1.89894px; left: 64.8145%; top: 17.0759%; --d: 5.367418727419s; --dl: 1.4421584543472883s; opacity: 0.37472;"></div><div class="star" style="width: 0.75764px; height: 0.75764px; left: 74.37%; top: 7.91919%; --d: 2.6143386800122057s; --dl: 0.36634343522587764s; opacity: 0.184498;"></div><div class="star" style="width: 1.27197px; height: 1.27197px; left: 11.4516%; top: 1.65615%; --d: 2.3686695454625637s; --dl: 0.8192368265442389s; opacity: 0.154864;"></div><div class="star" style="width: 2.2526px; height: 2.2526px; left: 11.8132%; top: 21.7413%; --d: 2.4689490750755185s; --dl: 2.947518772866997s; opacity: 0.255786;"></div><div class="star" style="width: 0.694145px; height: 0.694145px; left: 74.6533%; top: 61.803%; --d: 3.2698314383334512s; --dl: 0.11102562358473644s; opacity: 0.0947621;"></div><div class="star" style="width: 2.13497px; height: 2.13497px; left: 3.89807%; top: 16.0325%; --d: 4.621901237166214s; --dl: 0.15302006044641425s; opacity: 0.38213;"></div><div class="star" style="width: 1.7442px; height: 1.7442px; left: 51.2597%; top: 5.02212%; --d: 6.363373849246891s; --dl: 0.688436105013718s; opacity: 0.300045;"></div><div class="star" style="width: 1.49046px; height: 1.49046px; left: 12.8443%; top: 66.0226%; --d: 3.141787426848682s; --dl: 2.870584139202653s; opacity: 0.023385;"></div><div class="star" style="width: 2.08276px; height: 2.08276px; left: 76.8245%; top: 15.217%; --d: 5.2499404345519345s; --dl: 2.213579770238858s; opacity: 0.0829746;"></div><div class="star" style="width: 0.71216px; height: 0.71216px; left: 19.6595%; top: 0.274117%; --d: 6.588973442613188s; --dl: 3.7047309933198407s; opacity: 0.291941;"></div><div class="star" style="width: 1.14003px; height: 1.14003px; left: 54.6838%; top: 88.3562%; --d: 5.574864493758766s; --dl: 3.4976129884706673s; opacity: 0.39361;"></div><div class="star" style="width: 0.682563px; height: 0.682563px; left: 80.9601%; top: 96.9765%; --d: 6.7788973265899735s; --dl: 0.7851947729296875s; opacity: 0.312396;"></div><div class="star" style="width: 0.70501px; height: 0.70501px; left: 49.9757%; top: 8.99728%; --d: 4.632577944432511s; --dl: 2.906728540159907s; opacity: 0.170468;"></div><div class="star" style="width: 1.18091px; height: 1.18091px; left: 95.4387%; top: 0.781483%; --d: 4.128593550720161s; --dl: 2.579651716940528s; opacity: 0.28818;"></div><div class="star" style="width: 1.1122px; height: 1.1122px; left: 6.64732%; top: 50.8719%; --d: 5.971752323880232s; --dl: 2.4355655643825576s; opacity: 0.385938;"></div><div class="star" style="width: 1.79876px; height: 1.79876px; left: 30.9033%; top: 48.7107%; --d: 2.850320593333234s; --dl: 3.1012583736209827s; opacity: 0.168549;"></div><div class="star" style="width: 1.60801px; height: 1.60801px; left: 41.8597%; top: 97.9055%; --d: 3.8151767098071367s; --dl: 3.561202865337012s; opacity: 0.339091;"></div><div class="star" style="width: 1.18696px; height: 1.18696px; left: 61.8292%; top: 49.8282%; --d: 2.1750754371398724s; --dl: 2.8509660302866897s; opacity: 0.218674;"></div><div class="star" style="width: 1.26472px; height: 1.26472px; left: 87.9485%; top: 58.6336%; --d: 6.966635421854971s; --dl: 1.4140372467568718s; opacity: 0.05888;"></div><div class="star" style="width: 0.690147px; height: 0.690147px; left: 45.576%; top: 60.755%; --d: 4.331422754781441s; --dl: 0.7031181125898316s; opacity: 0.365525;"></div><div class="star" style="width: 1.21656px; height: 1.21656px; left: 20.7229%; top: 28.2523%; --d: 6.511318615812567s; --dl: 3.0207596484360972s; opacity: 0.344798;"></div><div class="star" style="width: 0.74246px; height: 0.74246px; left: 47.1119%; top: 92.463%; --d: 3.154456643884454s; --dl: 2.9468584317182587s; opacity: 0.168141;"></div><div class="star" style="width: 1.16715px; height: 1.16715px; left: 57.7163%; top: 17.5151%; --d: 2.678676763437258s; --dl: 0.07314261658369103s; opacity: 0.396505;"></div><div class="star" style="width: 2.45188px; height: 2.45188px; left: 6.49107%; top: 35.4726%; --d: 5.378868352318314s; --dl: 2.989115530404858s; opacity: 0.0583535;"></div><div class="star" style="width: 0.871335px; height: 0.871335px; left: 2.98103%; top: 82.7091%; --d: 6.858174445878772s; --dl: 2.814430953696928s; opacity: 0.101676;"></div><div class="star" style="width: 2.15672px; height: 2.15672px; left: 1.98205%; top: 73.6254%; --d: 3.578469214933875s; --dl: 1.4099145419284507s; opacity: 0.324868;"></div><div class="star" style="width: 0.621508px; height: 0.621508px; left: 0.584933%; top: 48.2532%; --d: 6.385146131942847s; --dl: 0.9447277365714557s; opacity: 0.225403;"></div><div class="star" style="width: 0.74716px; height: 0.74716px; left: 26.1229%; top: 83.6524%; --d: 5.690379359356246s; --dl: 3.656833624435102s; opacity: 0.284812;"></div><div class="star" style="width: 1.51714px; height: 1.51714px; left: 85.2764%; top: 45.6565%; --d: 3.0347410555569576s; --dl: 0.20441919003735665s; opacity: 0.0243682;"></div><div class="star" style="width: 2.03241px; height: 2.03241px; left: 94.1299%; top: 55.0109%; --d: 2.039263745351976s; --dl: 0.4599172318861027s; opacity: 0.0471823;"></div><div class="star" style="width: 2.18797px; height: 2.18797px; left: 14.2125%; top: 84.6166%; --d: 3.511210331486403s; --dl: 1.446384414449211s; opacity: 0.183875;"></div><div class="star" style="width: 0.834881px; height: 0.834881px; left: 67.9701%; top: 19.3595%; --d: 2.2682130264590104s; --dl: 2.3070286048339637s; opacity: 0.23957;"></div><div class="star" style="width: 1.52896px; height: 1.52896px; left: 93.9483%; top: 17.9684%; --d: 5.81911785796513s; --dl: 2.823815783141952s; opacity: 0.0447428;"></div><div class="star" style="width: 1.43704px; height: 1.43704px; left: 47.5166%; top: 99.769%; --d: 4.085105844325831s; --dl: 2.0738749059280464s; opacity: 0.160479;"></div><div class="star" style="width: 0.708884px; height: 0.708884px; left: 17.1169%; top: 71.6459%; --d: 5.171714533343932s; --dl: 1.9092775309038044s; opacity: 0.162151;"></div><div class="star" style="width: 2.09629px; height: 2.09629px; left: 90.2342%; top: 37.9876%; --d: 3.820462873536086s; --dl: 2.5912621877096824s; opacity: 0.129517;"></div><div class="star" style="width: 2.25052px; height: 2.25052px; left: 37.183%; top: 4.92545%; --d: 6.444961432805689s; --dl: 2.562968169871752s; opacity: 0.276253;"></div><div class="star" style="width: 1.53663px; height: 1.53663px; left: 4.93288%; top: 37.0922%; --d: 6.1142407052242795s; --dl: 2.2920004855675753s; opacity: 0.124575;"></div><div class="star" style="width: 1.82979px; height: 1.82979px; left: 49.2595%; top: 33.9394%; --d: 2.5484961329738365s; --dl: 3.6572618994794777s; opacity: 0.10547;"></div><div class="star" style="width: 2.38132px; height: 2.38132px; left: 62.0269%; top: 9.41498%; --d: 2.8925838312554952s; --dl: 0.7824547802187225s; opacity: 0.304152;"></div><div class="star" style="width: 1.31461px; height: 1.31461px; left: 21.2599%; top: 22.54%; --d: 5.95030007927318s; --dl: 2.831163114606077s; opacity: 0.249982;"></div><div class="star" style="width: 2.04538px; height: 2.04538px; left: 40.9559%; top: 31.8676%; --d: 4.974372318824409s; --dl: 2.0953205835319717s; opacity: 0.0183848;"></div><div class="star" style="width: 2.25032px; height: 2.25032px; left: 62.5161%; top: 85.5836%; --d: 4.805498511528429s; --dl: 3.7375673114381853s; opacity: 0.191827;"></div><div class="star" style="width: 1.47609px; height: 1.47609px; left: 75.9097%; top: 64.5465%; --d: 4.721525040800479s; --dl: 3.279410072424s; opacity: 0.205022;"></div><div class="star" style="width: 2.47429px; height: 2.47429px; left: 12.6666%; top: 14.4768%; --d: 3.013896639584473s; --dl: 2.8806017758456606s; opacity: 0.179284;"></div><div class="star" style="width: 0.785006px; height: 0.785006px; left: 53.5776%; top: 29.7064%; --d: 3.0176573107397413s; --dl: 0.08328921118888033s; opacity: 0.242621;"></div><div class="star" style="width: 2.40287px; height: 2.40287px; left: 5.84359%; top: 85.415%; --d: 6.810649673653428s; --dl: 3.5485793509630486s; opacity: 0.372806;"></div><div class="star" style="width: 0.690025px; height: 0.690025px; left: 41.5484%; top: 71.9473%; --d: 6.074070150340733s; --dl: 3.7103730047931585s; opacity: 0.307259;"></div><div class="star" style="width: 2.25416px; height: 2.25416px; left: 68.9752%; top: 98.3315%; --d: 5.485148911727275s; --dl: 3.6988209299434645s; opacity: 0.278331;"></div><div class="star" style="width: 1.83559px; height: 1.83559px; left: 63.9287%; top: 53.5576%; --d: 5.753834417435373s; --dl: 3.3007876359456474s; opacity: 0.0178627;"></div><div class="star" style="width: 2.07744px; height: 2.07744px; left: 7.07983%; top: 52.6729%; --d: 3.751368094663298s; --dl: 3.454978485112233s; opacity: 0.261491;"></div><div class="star" style="width: 1.4883px; height: 1.4883px; left: 41.4326%; top: 91.7049%; --d: 2.7096819099050578s; --dl: 2.832248428243444s; opacity: 0.380949;"></div><div class="star" style="width: 1.25755px; height: 1.25755px; left: 41.8307%; top: 48.5707%; --d: 6.934359219289686s; --dl: 0.697227144413985s; opacity: 0.264269;"></div><div class="star" style="width: 0.509018px; height: 0.509018px; left: 60.7178%; top: 86.9769%; --d: 6.176992276574411s; --dl: 3.7991852833973687s; opacity: 0.198138;"></div><div class="star" style="width: 1.2703px; height: 1.2703px; left: 85.0274%; top: 53.0814%; --d: 2.5772850320600655s; --dl: 0.7796312062634736s; opacity: 0.148045;"></div><div class="star" style="width: 1.07846px; height: 1.07846px; left: 64.552%; top: 28.1872%; --d: 2.5481776758919974s; --dl: 3.8759887886132165s; opacity: 0.170783;"></div><div class="star" style="width: 0.817556px; height: 0.817556px; left: 25.3781%; top: 66.9905%; --d: 5.311785312786377s; --dl: 0.4626770621919518s; opacity: 0.312693;"></div><div class="star" style="width: 2.08392px; height: 2.08392px; left: 7.39149%; top: 1.2502%; --d: 4.906202285712222s; --dl: 0.26736187833154634s; opacity: 0.327762;"></div><div class="star" style="width: 0.534115px; height: 0.534115px; left: 56.8481%; top: 75.1153%; --d: 6.1454517039153265s; --dl: 2.9435184748219467s; opacity: 0.278142;"></div><div class="star" style="width: 2.26361px; height: 2.26361px; left: 52.1944%; top: 85.458%; --d: 4.02524623246587s; --dl: 3.0750279871431396s; opacity: 0.33391;"></div><div class="star" style="width: 0.84424px; height: 0.84424px; left: 84.5557%; top: 98.5283%; --d: 4.959731490670711s; --dl: 1.1649896218527487s; opacity: 0.24811;"></div><div class="star" style="width: 0.539804px; height: 0.539804px; left: 48.8716%; top: 92.8323%; --d: 5.159379772479445s; --dl: 0.9043891556031474s; opacity: 0.273215;"></div><div class="star" style="width: 2.06232px; height: 2.06232px; left: 38.523%; top: 29.963%; --d: 6.427341840708652s; --dl: 1.731793598536429s; opacity: 0.0609896;"></div><div class="star" style="width: 2.14361px; height: 2.14361px; left: 55.4269%; top: 62.7531%; --d: 3.5097479626698918s; --dl: 0.034269959514404924s; opacity: 0.327375;"></div><div class="star" style="width: 0.978984px; height: 0.978984px; left: 62.6685%; top: 84.8875%; --d: 2.477799848784613s; --dl: 0.7219782825415995s; opacity: 0.232748;"></div><div class="star" style="width: 1.39578px; height: 1.39578px; left: 92.9588%; top: 95.6285%; --d: 3.1824418248292066s; --dl: 3.102399131489623s; opacity: 0.0676942;"></div><div class="star" style="width: 1.477px; height: 1.477px; left: 91.2909%; top: 41.9685%; --d: 2.3443810715681077s; --dl: 0.8553340778690006s; opacity: 0.386249;"></div><div class="star" style="width: 2.01958px; height: 2.01958px; left: 96.6263%; top: 7.21563%; --d: 3.574812427975814s; --dl: 3.2538941775536867s; opacity: 0.104498;"></div><div class="star" style="width: 0.786966px; height: 0.786966px; left: 76.1834%; top: 54.8432%; --d: 2.953381339369177s; --dl: 1.7486024247429408s; opacity: 0.326231;"></div><div class="star" style="width: 1.4403px; height: 1.4403px; left: 94.0129%; top: 8.73326%; --d: 3.934108587376601s; --dl: 3.3825118768692466s; opacity: 0.322471;"></div><div class="star" style="width: 2.04279px; height: 2.04279px; left: 72.5103%; top: 80.2842%; --d: 3.440010234255478s; --dl: 1.821061149881983s; opacity: 0.253497;"></div><div class="star" style="width: 0.516803px; height: 0.516803px; left: 60.7245%; top: 57.0813%; --d: 6.696987257193848s; --dl: 0.7339555293642577s; opacity: 0.167508;"></div><div class="star" style="width: 1.37844px; height: 1.37844px; left: 14.0062%; top: 38.3355%; --d: 2.601609869582991s; --dl: 1.3800404879214292s; opacity: 0.131688;"></div><div class="star" style="width: 2.08253px; height: 2.08253px; left: 79.1379%; top: 46.9651%; --d: 6.259846926369826s; --dl: 0.9489973427077829s; opacity: 0.275453;"></div><div class="star" style="width: 1.89274px; height: 1.89274px; left: 19.8859%; top: 12.531%; --d: 2.433531456087775s; --dl: 2.0177953447731554s; opacity: 0.188523;"></div><div class="star" style="width: 1.16601px; height: 1.16601px; left: 50.3247%; top: 98.1159%; --d: 4.882648611623535s; --dl: 1.07603197415155s; opacity: 0.0694298;"></div><div class="star" style="width: 1.41887px; height: 1.41887px; left: 78.4625%; top: 71.9623%; --d: 3.866144587852016s; --dl: 3.992266132794916s; opacity: 0.226213;"></div><div class="star" style="width: 2.06121px; height: 2.06121px; left: 41.9793%; top: 47.8056%; --d: 6.59285623447532s; --dl: 1.2463654931710781s; opacity: 0.0509735;"></div><div class="star" style="width: 1.759px; height: 1.759px; left: 26.1293%; top: 34.8024%; --d: 6.64087823514065s; --dl: 0.6899817159615367s; opacity: 0.201698;"></div><div class="star" style="width: 1.56428px; height: 1.56428px; left: 31.3393%; top: 23.4828%; --d: 3.4857805524595835s; --dl: 1.2992154158378852s; opacity: 0.352764;"></div><div class="star" style="width: 2.12632px; height: 2.12632px; left: 75.0981%; top: 1.81812%; --d: 5.705818330287888s; --dl: 1.6415938437793862s; opacity: 0.0952365;"></div><div class="star" style="width: 1.59411px; height: 1.59411px; left: 14.8584%; top: 92.6864%; --d: 5.338316017339551s; --dl: 1.3188613453340583s; opacity: 0.296614;"></div><div class="star" style="width: 2.17927px; height: 2.17927px; left: 43.412%; top: 89.7316%; --d: 6.652186828577108s; --dl: 1.3440917981136016s; opacity: 0.183582;"></div><div class="star" style="width: 2.10214px; height: 2.10214px; left: 28.9146%; top: 47.108%; --d: 3.11238593760325s; --dl: 2.5566700187386626s; opacity: 0.307367;"></div><div class="star" style="width: 2.4586px; height: 2.4586px; left: 34.18%; top: 6.34252%; --d: 2.244855610042121s; --dl: 3.180830092474695s; opacity: 0.00297295;"></div><div class="star" style="width: 1.44539px; height: 1.44539px; left: 59.3115%; top: 43.3797%; --d: 4.840266998817675s; --dl: 2.886863795372598s; opacity: 0.0436771;"></div><div class="star" style="width: 1.37228px; height: 1.37228px; left: 29.9151%; top: 25.9722%; --d: 6.360227635405645s; --dl: 0.07593850866020757s; opacity: 0.310117;"></div><div class="star" style="width: 2.0024px; height: 2.0024px; left: 10.8293%; top: 2.19494%; --d: 6.901921650571084s; --dl: 3.9346990390196903s; opacity: 0.0911824;"></div><div class="star" style="width: 2.00004px; height: 2.00004px; left: 70.6284%; top: 49.6134%; --d: 5.7187338150260025s; --dl: 2.177918545903222s; opacity: 0.392723;"></div><div class="star" style="width: 2.46331px; height: 2.46331px; left: 75.1987%; top: 14.2803%; --d: 4.879505924879092s; --dl: 0.7845142984749662s; opacity: 0.191815;"></div><div class="star" style="width: 1.41918px; height: 1.41918px; left: 9.48968%; top: 31.5766%; --d: 3.2101768574306764s; --dl: 0.7920027942158345s; opacity: 0.264322;"></div><div class="star" style="width: 1.94649px; height: 1.94649px; left: 99.1234%; top: 64.418%; --d: 5.909338184174097s; --dl: 1.7491336829416433s; opacity: 0.0765211;"></div><div class="star" style="width: 1.50518px; height: 1.50518px; left: 83.9092%; top: 91.3973%; --d: 3.089397453220147s; --dl: 1.720150649617859s; opacity: 0.0648134;"></div><div class="star" style="width: 0.656776px; height: 0.656776px; left: 31.5865%; top: 58.5388%; --d: 6.4926830357233545s; --dl: 3.144839448581722s; opacity: 0.361716;"></div><div class="star" style="width: 2.05846px; height: 2.05846px; left: 90.8104%; top: 71.2575%; --d: 3.4118976741862377s; --dl: 3.8486433838136547s; opacity: 0.266058;"></div><div class="star" style="width: 1.76778px; height: 1.76778px; left: 85.0408%; top: 39.2688%; --d: 5.700016276864754s; --dl: 0.0347832763793936s; opacity: 0.268052;"></div><div class="star" style="width: 1.50652px; height: 1.50652px; left: 48.2972%; top: 3.63365%; --d: 4.762190105304178s; --dl: 1.53611678293053s; opacity: 0.347508;"></div><div class="star" style="width: 0.693709px; height: 0.693709px; left: 68.003%; top: 45.6026%; --d: 3.9368491193820283s; --dl: 0.6979139878594838s; opacity: 0.297998;"></div><div class="star" style="width: 2.26501px; height: 2.26501px; left: 77.3253%; top: 40.7756%; --d: 6.837603781425066s; --dl: 3.5000389540494767s; opacity: 0.136045;"></div><div class="star" style="width: 0.510503px; height: 0.510503px; left: 10.5171%; top: 39.7487%; --d: 2.261771216626409s; --dl: 1.700446238883833s; opacity: 0.386146;"></div><div class="star" style="width: 1.62904px; height: 1.62904px; left: 99.6303%; top: 64.9762%; --d: 6.085376684952939s; --dl: 3.124373254125318s; opacity: 0.360706;"></div><div class="star" style="width: 0.559763px; height: 0.559763px; left: 31.0315%; top: 43.1463%; --d: 3.5843836628221997s; --dl: 0.6944820167854231s; opacity: 0.175994;"></div><div class="star" style="width: 1.80807px; height: 1.80807px; left: 89.5541%; top: 13.596%; --d: 2.7422938009683366s; --dl: 2.173244223207366s; opacity: 0.296519;"></div><div class="star" style="width: 1.67806px; height: 1.67806px; left: 18.3566%; top: 18.9784%; --d: 6.093442745521758s; --dl: 1.8494857803320386s; opacity: 0.23945;"></div><div class="star" style="width: 2.23347px; height: 2.23347px; left: 40.3315%; top: 96.3455%; --d: 6.055726973476032s; --dl: 1.8500006840020258s; opacity: 0.16994;"></div><div class="star" style="width: 0.840367px; height: 0.840367px; left: 59.4036%; top: 14.7192%; --d: 2.395820460037706s; --dl: 1.872351723279615s; opacity: 0.0107961;"></div><div class="star" style="width: 0.801096px; height: 0.801096px; left: 60.2234%; top: 32.3776%; --d: 6.093365616686403s; --dl: 2.9510055738213734s; opacity: 0.361245;"></div><div class="star" style="width: 2.03087px; height: 2.03087px; left: 8.88626%; top: 6.87446%; --d: 6.869454506650768s; --dl: 0.7668631885049337s; opacity: 0.0878155;"></div><div class="star" style="width: 0.558211px; height: 0.558211px; left: 3.24589%; top: 32.2541%; --d: 3.1215888468904645s; --dl: 2.9421098641003183s; opacity: 0.158977;"></div></div>
+
+<!-- NAV -->
+<nav>
+  <a href="file:///C:/Users/Max/Downloads/index_2.html#" class="logo">
+    <span class="logo-au">🇦🇺</span>
+    $FLIP
+  </a>
+  <div class="nav-links">
+    <a href="file:///C:/Users/Max/Downloads/index_2.html#chart">Chart</a>
+    <a href="file:///C:/Users/Max/Downloads/index_2.html#why">Why</a>
+    <a href="file:///C:/Users/Max/Downloads/index_2.html#tokenomics">Tokenomics</a>
+    <a href="file:///C:/Users/Max/Downloads/index_2.html#roadmap">Roadmap</a>
+  </div>
+  <a href="https://pump.fun/" class="nav-cta" target="_blank" rel="noopener">Buy on pump.fun</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <span class="pulse"></span>
+    Live on Solana · pump.fun
+  </div>
+  <h1 class="hero-h1">
+    SOL IS<br>
+    <em>PUMPING</em><br>
+    <span class="gold">MATE</span>
+  </h1>
+  <p class="hero-sub">
+    Down under, we read charts upside down.<br>
+    What the world calls a crash, we call a moon.<br>
+    $FLIP — inverting your financial reality since 2025.
+  </p>
+
+  <div class="ticker-strip">
+    <div class="tick">
+      <span class="tick-lbl">$FLIP price</span>
+      <span class="tick-val green" id="t-price">$0.00041</span>
+    </div>
+    <div class="tick">
+      <span class="tick-lbl">24h (upside down)</span>
+      <span class="tick-val green" id="t-change">+628%</span>
+    </div>
+    <div class="tick">
+      <span class="tick-lbl">Holders</span>
+      <span class="tick-val gold-t" id="t-holders">438</span>
+    </div>
+    <div class="tick">
+      <span class="tick-lbl">Mkt cap</span>
+      <span class="tick-val green" id="t-mcap">$78K</span>
+    </div>
+  </div>
+
+  <div class="hero-btns">
+    <a href="https://pump.fun/" class="btn-primary" target="_blank" rel="noopener">BUY $FLIP 🦘</a>
+    <a href="file:///C:/Users/Max/Downloads/index_2.html#chart" class="btn-ghost">View Chart</a>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mq"><div class="marquee-item hi">$FLIP IS PUMPING</div><div class="marquee-item">SOL CRASH = $FLIP MOON</div><div class="marquee-item">MADE IN AUSTRALIA</div><div class="marquee-item up">READ CHARTS UPSIDE DOWN</div><div class="marquee-item hi">KANGAROO ECONOMICS</div><div class="marquee-item">NFA MATE</div><div class="marquee-item up">VEGEMITE MARKETS</div><div class="marquee-item">HOLD STRONG</div><div class="marquee-item hi">NO WORRIES</div><div class="marquee-item up">SHE'LL BE RIGHT</div><div class="marquee-item">420.69% GAINS (INVERTED)</div><div class="marquee-item">BUY ON PUMP.FUN</div><div class="marquee-item hi">$FLIP IS PUMPING</div><div class="marquee-item">SOL CRASH = $FLIP MOON</div><div class="marquee-item">MADE IN AUSTRALIA</div><div class="marquee-item up">READ CHARTS UPSIDE DOWN</div><div class="marquee-item hi">KANGAROO ECONOMICS</div><div class="marquee-item">NFA MATE</div><div class="marquee-item up">VEGEMITE MARKETS</div><div class="marquee-item">HOLD STRONG</div><div class="marquee-item hi">NO WORRIES</div><div class="marquee-item up">SHE'LL BE RIGHT</div><div class="marquee-item">420.69% GAINS (INVERTED)</div><div class="marquee-item">BUY ON PUMP.FUN</div></div>
+</div>
+
+<!-- CHART -->
+<section id="chart">
+  <p class="section-tag">// Price action</p>
+  <h2 class="section-h">THE CHART</h2>
+  <p class="section-sub">Displayed upside down, as god and the southern hemisphere intended. Every dip is a rip.</p>
+
+  <div class="chart-card">
+    <div class="chart-head">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">$FLIP / SOL — Upside Down View</div>
+        <div class="chart-price-big" id="c-price">0.00041 SOL</div>
+      </div>
+      <div class="chart-pill" id="c-change">+628% (inverted reality)</div>
+    </div>
+    <div class="chart-body">
+      <canvas id="priceChart" height="553" width="829" style="display: block; box-sizing: border-box; height: 553px; width: 829px;"></canvas>
+    </div>
+    <div class="chart-foot">* chart is displayed upside down · crashes are moons · this is australia</div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <p class="section-tag">// The thesis</p>
+  <h2 class="section-h">WHY $FLIP</h2>
+  <p class="section-sub">Three undeniable reasons why living upside down is the ultimate alpha.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">📉</span>
+      <div class="why-title">Crashes are moons</div>
+      <div class="why-body">When normies panic sell, we're celebrating on the barbie. The chart only goes one direction down under — and that's up.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🦘</span>
+      <div class="why-title">Kangaroo economics</div>
+      <div class="why-body">Like a kangaroo, $FLIP only moves forward. Technically. From an upside down perspective. Which is all perspectives if you think about it.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🌏</span>
+      <div class="why-title">Inverted reality</div>
+      <div class="why-body">The rest of the world has been reading charts the wrong way for 200 years. We fixed it. You're welcome, global finance.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">☀️</span>
+      <div class="why-title">Christmas in summer</div>
+      <div class="why-body">If we can have Christmas on the beach in 40 degree heat, we can have a bull market during a global crash. Same energy.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🕳️</span>
+      <div class="why-title">Rug pulls are launches</div>
+      <div class="why-body">From down under, a rug pull looks like a rocket launch. Literally the same chart shape. We see things others miss.</div>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🍺</span>
+      <div class="why-title">Liquid market</div>
+      <div class="why-body">Very liquid. Extremely. Not investment advice but we are very hydrated and the market reflects that energy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKENOMICS -->
+<section id="tokenomics">
+  <p class="section-tag">// On-chain</p>
+  <h2 class="section-h">TOKENOMICS</h2>
+  <p class="section-sub">Completely upside down. Like everything else in Australia.</p>
+
+  <div class="tok-grid">
+    <div class="tok-card">
+      <div class="tok-label">Token name</div>
+      <div class="tok-val">$FLIP</div>
+      <div class="tok-sub">Upside Down Coin</div>
+    </div>
+    <div class="tok-card">
+      <div class="tok-label">Total supply</div>
+      <div class="tok-val">1,000,000,000</div>
+      <div class="tok-sub">1 billion. nice.</div>
+    </div>
+    <div class="tok-card">
+      <div class="tok-label">Network</div>
+      <div class="tok-val">SOLANA</div>
+      <div class="tok-sub">Because it also crashes and recovers</div>
+    </div>
+    <div class="tok-card">
+      <div class="tok-label">Launch type</div>
+      <div class="tok-val">FAIR</div>
+      <div class="tok-sub">pump.fun · no presale · no team alloc</div>
+    </div>
+  </div>
+
+  <div class="bar-wrap">
+    <div class="bar-row">
+      <span class="bar-lbl">Public (pump.fun)</span>
+      <div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--gold)"></div></div>
+      <span class="bar-pct">80%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-lbl">Liquidity pool</span>
+      <div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--green)"></div></div>
+      <span class="bar-pct">15%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-lbl">Marketing / vibes</span>
+      <div class="bar-track"><div class="bar-fill" style="width:5%;background:#555"></div></div>
+      <span class="bar-pct">5%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <p class="section-tag">// The plan</p>
+  <h2 class="section-h">ROADMAP</h2>
+  <p class="section-sub">Reading top to bottom — or bottom to top, we're Australian.</p>
+
+  <div class="road-list">
+    <div class="road-item done">
+      <div class="road-dot"></div>
+      <div>
+        <div class="road-phase">Phase 1 — Launch</div>
+        <div class="road-title">Touch grass, flip chart</div>
+        <ul class="road-items">
+          <li class="done-item">Deploy on pump.fun</li>
+          <li class="done-item">Website live (you're on it)</li>
+          <li class="done-item">Logo designed upside down</li>
+          <li class="done-item">Tell everyone at the servo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="road-item active">
+      <div class="road-dot"></div>
+      <div>
+        <div class="road-phase">Phase 2 — Community</div>
+        <div class="road-title">500 holders or bust</div>
+        <ul class="road-items">
+          <li>Telegram &amp; X account live</li>
+          <li>First 100 holders get a Vegemite jar NFT</li>
+          <li>Get listed on Dexscreener</li>
+          <li>First meme competition</li>
+        </ul>
+      </div>
+    </div>
+    <div class="road-item">
+      <div class="road-dot"></div>
+      <div>
+        <div class="road-phase">Phase 3 — Expansion</div>
+        <div class="road-title">Go to the moon (upside down)</div>
+        <ul class="road-items">
+          <li>CoinGecko &amp; CMC listing</li>
+          <li>CEX listing on something with vowels in the name</li>
+          <li>Collab with other Aussie meme accounts</li>
+          <li>$FLIP merch (thongs, obviously)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="road-item">
+      <div class="road-dot"></div>
+      <div>
+        <div class="road-phase">Phase 4 — Endgame</div>
+        <div class="road-title">Flip the entire market</div>
+        <ul class="road-items">
+          <li>Convince Bloomberg to display all charts inverted</li>
+          <li>$1 (upside down = $1)</li>
+          <li>Buy a massive block of land in the outback</li>
+          <li>Retire. Have a snag.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUY -->
+<section id="buy">
+  <p class="section-tag">// Get involved</p>
+  <h2 class="section-h">BUY $FLIP</h2>
+
+  <div class="buy-center">
+    <p style="font-size:12px;color:#555;line-height:1.8;margin-bottom:32px">
+      Step 1: Get a Phantom wallet.<br>
+      Step 2: Buy some SOL.<br>
+      Step 3: Go to pump.fun and search $FLIP.<br>
+      Step 4: Become Australian (spiritually).
+    </p>
+
+    <div class="ca-box">
+      <div>
+        <div class="ca-label">Contract address</div>
+        <div class="ca-addr" id="ca-text">Paste your pump.fun CA here after launch</div>
+      </div>
+      <button class="ca-copy" onclick="copyCa()">COPY CA</button>
+    </div>
+
+    <a href="https://pump.fun/" class="btn-primary" style="width:100%;text-align:center;display:block;font-size:28px;padding:18px" target="_blank" rel="noopener">
+      BUY ON PUMP.FUN 🦘
+    </a>
+
+    <div class="degen-warning">
+      $FLIP IS A MEME COIN WITH NO INTRINSIC VALUE OR EXPECTATION OF FINANCIAL RETURN. DO NOT INVEST MORE THAN YOU CAN AFFORD TO LOSE. THIS IS NOT FINANCIAL ADVICE. WE LITERALLY LIVE UPSIDE DOWN. NFA. DYOR. WAGMI (FROM AN UPSIDE DOWN PERSPECTIVE).
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">$FLIP</div>
+  <div class="foot-links">
+    <a href="https://pump.fun/" target="_blank" rel="noopener">pump.fun</a>
+    <a href="https://twitter.com/" target="_blank" rel="noopener">Twitter / X</a>
+    <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://dexscreener.com/" target="_blank" rel="noopener">Dexscreener</a>
+  </div>
+  <div class="foot-disc">© 2025 $FLIP · Made in Australia · All charts displayed upside down intentionally · Not financial advice · Recycle your bottles</div>
+</footer>
+
+<script src="./$FLIP — The Upside Down Coin_files/chart.umd.min.js.download"></script>
+<script>
+// Stars
+const starsEl = document.getElementById('stars');
+for(let i=0;i<150;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*5}s;--dl:${Math.random()*4}s;opacity:${Math.random()*.4}`;
+  starsEl.appendChild(s);
+}
+
+// Marquee
+const mqItems=['$FLIP IS PUMPING','SOL CRASH = $FLIP MOON','MADE IN AUSTRALIA','READ CHARTS UPSIDE DOWN','KANGAROO ECONOMICS','NFA MATE','VEGEMITE MARKETS','HOLD STRONG','NO WORRIES','SHE\'LL BE RIGHT','420.69% GAINS (INVERTED)','BUY ON PUMP.FUN'];
+const mq=document.getElementById('mq');
+[...mqItems,...mqItems].forEach((t,i)=>{
+  const d=document.createElement('div');
+  d.className='marquee-item'+(i%4===0?' hi':i%3===0?' up':'');
+  d.textContent=t;mq.appendChild(d);
+});
+
+// Chart
+const genData=()=>{
+  let v=0.00042,pts=[];
+  for(let i=0;i<80;i++){v=Math.max(0.00005,v*(0.9+Math.random()*.2));pts.push(+v.toFixed(6));}
+  return pts;
+};
+const chartData=genData();
+const ctx=document.getElementById('priceChart').getContext('2d');
+const chart=new Chart(ctx,{
+  type:'line',
+  data:{
+    labels:chartData.map(()=>''),
+    datasets:[{
+      data:chartData,
+      borderColor:'#00e676',borderWidth:2,
+      pointRadius:0,tension:0.4,fill:true,
+      backgroundColor:'rgba(0,230,118,0.06)'
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{display:false},tooltip:{enabled:false}},
+    scales:{
+      x:{display:false},
+      y:{
+        display:true,
+        grid:{color:'#161616'},
+        ticks:{color:'#333',font:{family:'DM Mono',size:9},callback:v=>'$'+v}
+      }
+    },
+    animation:{duration:600}
+  }
+});
+
+// Live ticker
+function rand(a,b){return+(a+(b-a)*Math.random()).toFixed(5)}
+function tick(){
+  const price=rand(0.00030,0.00060);
+  const change=(+(15+Math.random()*800).toFixed(0));
+  const holders=Math.floor(380+Math.random()*120);
+  const mc=Math.floor(55+Math.random()*40);
+  document.getElementById('t-price').textContent='$'+price;
+  document.getElementById('t-change').textContent='+'+change+'%';
+  document.getElementById('t-holders').textContent=holders;
+  document.getElementById('t-mcap').textContent='$'+mc+'K';
+  document.getElementById('c-price').textContent=price+' SOL';
+  document.getElementById('c-change').textContent='+'+change+'% (inverted reality)';
+  const np=+(price*(0.92+Math.random()*.16)).toFixed(6);
+  chart.data.datasets[0].data.push(np);chart.data.datasets[0].data.shift();
+  chart.data.labels.push('');chart.data.labels.shift();
+  chart.update('none');
+}
+setInterval(tick,2200);
+
+// Copy CA
+function copyCa(){
+  const txt=document.getElementById('ca-text').textContent;
+  navigator.clipboard.writeText(txt).catch(()=>{});
+  const btn=document.querySelector('.ca-copy');
+  btn.textContent='COPIED!';btn.style.color='var(--green)';
+  setTimeout(()=>{btn.textContent='COPY CA';btn.style.color='';},2000);
+}
+</script>
+
+
+</body></html>
